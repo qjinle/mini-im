@@ -1,0 +1,17 @@
+{
+  "name": "mini-im",
+  "version": "0.0.0",
+  "private": true,
+  "description": "A frontend-to-fullstack learning project: build a feishu AI agent in 6 months",
+  "license": "MIT",
+  "packageManager": "pnpm@9.15.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "echo 'Phase 1 will fill this in'",
+    "lint": "echo 'Phase 1 will fill this in'",
+    "test": "echo 'Phase 1 will fill this in'",
+    "typecheck": "echo 'Phase 1 will fill this in'"
+  }
+}
