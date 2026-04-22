@@ -34,12 +34,14 @@ Phase 1 你做出了一个**没有灵魂的 IM**。Phase 2 是给它装灵魂—
 
 #### LLM API 三种调用模式
 
-| 模式 | API | 用途 |
-|------|-----|------|
-| Completion (text) | `generateText` | 一次性出全文，简单场景 |
-| Streaming | `streamText` | IM 必须用，否则用户会觉得"慢" |
+
+| 模式                | API                               | 用途                            |
+| ----------------- | --------------------------------- | ----------------------------- |
+| Completion (text) | `generateText`                    | 一次性出全文，简单场景                   |
+| Streaming         | `streamText`                      | IM 必须用，否则用户会觉得"慢"             |
 | Structured output | `generateObject` / `streamObject` | 让 LLM 输出 JSON，受 Zod schema 约束 |
-| Tool use | `streamText({ tools })` | LLM 决定调什么工具、传什么参数 |
+| Tool use          | `streamText({ tools })`           | LLM 决定调什么工具、传什么参数             |
+
 
 #### 三家 API 关键差异
 
@@ -91,25 +93,27 @@ for await (const chunk of result.textStream) {
 
 ### 项目实战 checklist
 
-- [ ] 在 `users` 表插入一个 bot 类型用户（`kind='bot'`，name 叫 "@assistant"）
-- [ ] `packages/llm`：抽象 LLM provider 层（接口 + DeepSeek/Anthropic/OpenAI 三个实现）
-- [ ] 监听消息事件：当消息含 `@assistant` mention 时触发 bot 处理流程
-- [ ] Bot 流式回复：streamText → 按 chunk 通过 Redis Pub/Sub 广播 → 客户端追加显示
-- [ ] 设计新消息类型 `message.streaming` + `message.finalized`，前端做合并
-- [ ] 实现 3 个基础 tool：`get_current_time`、`list_group_members`、`search_messages_by_keyword`
-- [ ] 前端：tool calling 期间显示 "🔧 正在调用 search_messages_by_keyword..."
-- [ ] Token 用量记录到 `llm_usage` 表
-- [ ] 写一个 `pnpm cost` 命令，输出本周/本月花费
+- 在 `users` 表插入一个 bot 类型用户（`kind='bot'`，name 叫 "@assistant"）
+- `packages/llm`：抽象 LLM provider 层（接口 + DeepSeek/Anthropic/OpenAI 三个实现）
+- 监听消息事件：当消息含 `@assistant` mention 时触发 bot 处理流程
+- Bot 流式回复：streamText → 按 chunk 通过 Redis Pub/Sub 广播 → 客户端追加显示
+- 设计新消息类型 `message.streaming` + `message.finalized`，前端做合并
+- 实现 3 个基础 tool：`get_current_time`、`list_group_members`、`search_messages_by_keyword`
+- 前端：tool calling 期间显示 "🔧 正在调用 search_messages_by_keyword..."
+- Token 用量记录到 `llm_usage` 表
+- 写一个 `pnpm cost` 命令，输出本周/本月花费
 
 ### 推荐资料
 
-| 资料 | 重要性 |
-|------|--------|
-| [Vercel AI SDK Docs](https://ai-sdk.dev/) | ⭐⭐⭐⭐⭐ 通读 |
-| [Anthropic Messages API](https://docs.anthropic.com/en/api/messages) | ⭐⭐⭐⭐ |
-| [DeepSeek API 文档](https://api-docs.deepseek.com/) | ⭐⭐⭐⭐ |
-| [OpenAI Responses API 介绍](https://platform.openai.com/docs/api-reference/responses) | ⭐⭐⭐ 了解新趋势 |
+
+| 资料                                                                                                | 重要性       |
+| ------------------------------------------------------------------------------------------------- | --------- |
+| [Vercel AI SDK Docs](https://ai-sdk.dev/)                                                         | ⭐⭐⭐⭐⭐ 通读  |
+| [Anthropic Messages API](https://docs.anthropic.com/en/api/messages)                              | ⭐⭐⭐⭐      |
+| [DeepSeek API 文档](https://api-docs.deepseek.com/)                                                 | ⭐⭐⭐⭐      |
+| [OpenAI Responses API 介绍](https://platform.openai.com/docs/api-reference/responses)               | ⭐⭐⭐ 了解新趋势 |
 | [Anthropic - Prompt caching](https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching) | ⭐⭐⭐ 省钱大杀器 |
+
 
 ### 博客草稿主题
 
@@ -130,13 +134,15 @@ for await (const chunk of result.textStream) {
 
 #### Embedding 选型
 
-| 模型 | 维度 | 中文质量 | 部署 |
-|------|------|---------|------|
-| OpenAI `text-embedding-3-small` | 1536 | 好 | 调 API |
-| OpenAI `text-embedding-3-large` | 3072 | 更好但贵 | 调 API |
-| BGE-M3 (智源) | 1024 | 中文极好 | 本地或 HF |
-| Jina Embeddings v3 | 1024 | 平衡 | 调 API |
-| Cohere embed-multilingual-v3 | 1024 | 多语好 | 调 API |
+
+| 模型                              | 维度   | 中文质量 | 部署     |
+| ------------------------------- | ---- | ---- | ------ |
+| OpenAI `text-embedding-3-small` | 1536 | 好    | 调 API  |
+| OpenAI `text-embedding-3-large` | 3072 | 更好但贵 | 调 API  |
+| BGE-M3 (智源)                     | 1024 | 中文极好 | 本地或 HF |
+| Jina Embeddings v3              | 1024 | 平衡   | 调 API  |
+| Cohere embed-multilingual-v3    | 1024 | 多语好  | 调 API  |
+
 
 > 建议：开发阶段用 OpenAI `text-embedding-3-small`（调试快），生产可换 BGE-M3 本地（成本低 + 中文好）
 
@@ -157,12 +163,14 @@ CREATE INDEX ON messages USING hnsw (embedding vector_cosine_ops);
 
 不要用通用文档的 chunking（按字符/句子），IM 有天然语义边界：
 
-| 策略 | 适用 | 权衡 |
-|------|------|------|
-| 单条消息 | 短消息群、QA 场景 | 上下文丢失 |
-| 时间窗口（如 30min） | 讨论性群 | 跨主题混杂 |
-| 对话轮次（连续 N 条 + 间隔切分） | **推荐**，最像人类记忆 | 实现略复杂 |
-| 按话题聚类 | 高级场景 | 需要先做 topic modeling |
+
+| 策略                  | 适用            | 权衡                  |
+| ------------------- | ------------- | ------------------- |
+| 单条消息                | 短消息群、QA 场景    | 上下文丢失               |
+| 时间窗口（如 30min）       | 讨论性群          | 跨主题混杂               |
+| 对话轮次（连续 N 条 + 间隔切分） | **推荐**，最像人类记忆 | 实现略复杂               |
+| 按话题聚类               | 高级场景          | 需要先做 topic modeling |
+
 
 mini-im 选"对话轮次"：连续消息间隔 < 5 分钟视为一轮，每轮作为一个 chunk。
 
@@ -188,29 +196,31 @@ mini-im 选"对话轮次"：连续消息间隔 < 5 分钟视为一轮，每轮�
 
 ### 项目实战 checklist
 
-- [ ] 装 pgvector 到 docker-compose（用 `pgvector/pgvector:pg16` 镜像）
-- [ ] `messages` 表加 `embedding vector(1024)` 列（用 BGE-M3 或者 small 1536 都行，确定后不要改）
-- [ ] BullMQ async worker：新消息 → embed → 入库
-- [ ] Backfill 脚本：给历史消息批量 embed（注意限流）
-- [ ] 实现 `search_messages_semantic` tool（pgvector 余弦相似度查询）
-- [ ] 实现 `search_messages_keyword` tool（PG 全文检索 `to_tsvector`）
-- [ ] Hybrid search：组合 + RRF
-- [ ] 对话轮次 chunking：写一个独立 service `conversation-chunker.ts`
-- [ ] @bot "总结昨天大家聊了什么" → 时间窗 + 检索 + LLM 总结
-- [ ] @bot "上次讨论 X 的结论" → embed query + hybrid search + 总结
-- [ ] 前端 bot 回复时显示"引用了哪几条消息"（点击跳转到该消息）
-- [ ] 标注 30-50 条 RAG 测试用例 + 写跑批脚本算 Recall@5
-- [ ] 写 Notion 笔记：本项目最终用的 chunking / embedding / re-rank 方案 + 选型理由
+- 装 pgvector 到 docker-compose（用 `pgvector/pgvector:pg16` 镜像）
+- `messages` 表加 `embedding vector(1024)` 列（用 BGE-M3 或者 small 1536 都行，确定后不要改）
+- BullMQ async worker：新消息 → embed → 入库
+- Backfill 脚本：给历史消息批量 embed（注意限流）
+- 实现 `search_messages_semantic` tool（pgvector 余弦相似度查询）
+- 实现 `search_messages_keyword` tool（PG 全文检索 `to_tsvector`）
+- Hybrid search：组合 + RRF
+- 对话轮次 chunking：写一个独立 service `conversation-chunker.ts`
+- @bot "总结昨天大家聊了什么" → 时间窗 + 检索 + LLM 总结
+- @bot "上次讨论 X 的结论" → embed query + hybrid search + 总结
+- 前端 bot 回复时显示"引用了哪几条消息"（点击跳转到该消息）
+- 标注 30-50 条 RAG 测试用例 + 写跑批脚本算 Recall@5
+- 写 Notion 笔记：本项目最终用的 chunking / embedding / re-rank 方案 + 选型理由
 
 ### 推荐资料
 
-| 资料 | 重要性 |
-|------|--------|
-| [pgvector README](https://github.com/pgvector/pgvector) | ⭐⭐⭐⭐⭐ |
-| [Anthropic - Contextual Retrieval](https://www.anthropic.com/news/contextual-retrieval) | ⭐⭐⭐⭐ 顶级 RAG 论文 |
-| [Vercel AI SDK - RAG Guide](https://ai-sdk.dev/cookbook/guides/rag-chatbot) | ⭐⭐⭐⭐ |
-| [Lilian Weng - Hallucinations](https://lilianweng.github.io/) 系列 | ⭐⭐⭐ |
-| [OpenAI cookbook - Embedding wikipedia](https://cookbook.openai.com/examples/embedding_wikipedia_articles_for_search) | ⭐⭐⭐ |
+
+| 资料                                                                                                                    | 重要性            |
+| --------------------------------------------------------------------------------------------------------------------- | -------------- |
+| [pgvector README](https://github.com/pgvector/pgvector)                                                               | ⭐⭐⭐⭐⭐          |
+| [Anthropic - Contextual Retrieval](https://www.anthropic.com/news/contextual-retrieval)                               | ⭐⭐⭐⭐ 顶级 RAG 论文 |
+| [Vercel AI SDK - RAG Guide](https://ai-sdk.dev/cookbook/guides/rag-chatbot)                                           | ⭐⭐⭐⭐           |
+| [Lilian Weng - Hallucinations](https://lilianweng.github.io/) 系列                                                      | ⭐⭐⭐            |
+| [OpenAI cookbook - Embedding wikipedia](https://cookbook.openai.com/examples/embedding_wikipedia_articles_for_search) | ⭐⭐⭐            |
+
 
 ### 博客草稿主题
 
@@ -232,6 +242,7 @@ mini-im 选"对话轮次"：连续消息间隔 < 5 分钟视为一轮，每轮�
 #### Prompt 工程的工程化
 
 不要把 prompt 当成"魔法咒语"，把它当成"代码"对待：
+
 - 版本控制（不要写在 ts 字符串里，用 `.md` 或 `.txt` 文件，便于 review）
 - 模板化（用 `{{variable}}` 插值）
 - 可测试（每个 prompt 配一组测试用例）
@@ -247,14 +258,17 @@ mini-im 选"对话轮次"：连续消息间隔 < 5 分钟视为一轮，每轮�
 
 #### Eval 框架对比
 
-| 工具 | 类型 | 上手 | 适合 |
-|------|------|------|------|
-| [Promptfoo](https://www.promptfoo.dev/) | 命令行 + YAML 配置 | 极易 | mini-im 起步 |
-| [Braintrust](https://www.braintrust.dev/) | SaaS + SDK | 易 | 需要协作 |
-| [LangSmith](https://www.langchain.com/langsmith) | SaaS | 中 | LangChain 用户 |
-| 自实现 | TS + Vitest | 自由 | 超定制需求 |
+
+| 工具                                               | 类型            | 上手  | 适合           |
+| ------------------------------------------------ | ------------- | --- | ------------ |
+| [Promptfoo](https://www.promptfoo.dev/)          | 命令行 + YAML 配置 | 极易  | mini-im 起步   |
+| [Braintrust](https://www.braintrust.dev/)        | SaaS + SDK    | 易   | 需要协作         |
+| [LangSmith](https://www.langchain.com/langsmith) | SaaS          | 中   | LangChain 用户 |
+| 自实现                                              | TS + Vitest   | 自由  | 超定制需求        |
+
 
 mini-im 选 Promptfoo + Vitest snapshot 双轨：
+
 - Promptfoo 跑 prompt-level eval（"这个 prompt 在 50 个 case 上的通过率"）
 - Vitest 跑 system-level eval（"完整 RAG 链路对 30 个标注问题的 Recall@5"）
 
@@ -263,34 +277,38 @@ mini-im 选 Promptfoo + Vitest snapshot 双轨：
 [Vercel AI SDK 的 streamUI](https://ai-sdk.dev/docs/ai-sdk-rsc/streaming-react-components)：LLM 决定渲染什么 React 组件 + 传什么 props。
 
 例：用户 @bot "帮我列个 todo"，bot 输出：
+
 ```json
 { "type": "todo_card", "props": { "items": [...] } }
 ```
+
 前端就渲染成可勾选的 todo 卡片，而非纯文本。
 
 > Phase 4 飞书的卡片消息也是同一个心智模型。这里先在 Web 端练手。
 
 ### 项目实战 checklist
 
-- [ ] `packages/prompts/`：每个 prompt 一个 `.md` 文件，附带 metadata header（版本、作者、最后修改）
-- [ ] System prompt 设计：定义 bot 人格、能力边界、安全约束、tool 使用指南
-- [ ] 加 CoT：复杂查询前先让 bot 写 "我打算分几步：1... 2... 3..."
-- [ ] 加 self-critique：bot 回答后再用一次 LLM 调用 grade（5 分制），低于 3 分重答
-- [ ] 装 Promptfoo + 写 20-30 个 prompt-level test cases
-- [ ] Vitest eval suite：30 个 RAG 问题 + 期望关键词，跑批算通过率
-- [ ] Generative UI 实战：bot 回复支持 `card`、`todo`、`comparison_table` 三种特殊渲染
-- [ ] 简版 token dashboard：每天/每模型/每用户花费图表
-- [ ] 跑一次完整 baseline eval，记录数字到 Notion（"Phase 2 验收 baseline: prompt eval 18/30, RAG Recall@5 22/30"）
+- `packages/prompts/`：每个 prompt 一个 `.md` 文件，附带 metadata header（版本、作者、最后修改）
+- System prompt 设计：定义 bot 人格、能力边界、安全约束、tool 使用指南
+- 加 CoT：复杂查询前先让 bot 写 "我打算分几步：1... 2... 3..."
+- 加 self-critique：bot 回答后再用一次 LLM 调用 grade（5 分制），低于 3 分重答
+- 装 Promptfoo + 写 20-30 个 prompt-level test cases
+- Vitest eval suite：30 个 RAG 问题 + 期望关键词，跑批算通过率
+- Generative UI 实战：bot 回复支持 `card`、`todo`、`comparison_table` 三种特殊渲染
+- 简版 token dashboard：每天/每模型/每用户花费图表
+- 跑一次完整 baseline eval，记录数字到 Notion（"Phase 2 验收 baseline: prompt eval 18/30, RAG Recall@5 22/30"）
 
 ### 推荐资料
 
-| 资料 | 重要性 |
-|------|--------|
-| [Anthropic - Prompt Engineering Overview](https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview) | ⭐⭐⭐⭐⭐ |
-| [OpenAI - Prompt Engineering Guide](https://platform.openai.com/docs/guides/prompt-engineering) | ⭐⭐⭐⭐ |
-| [Promptfoo Docs](https://www.promptfoo.dev/docs/intro/) | ⭐⭐⭐⭐ |
-| [Hamel Husain - Eval blog 系列](https://hamel.dev/blog/posts/evals/) | ⭐⭐⭐⭐⭐ 业界最实用 eval 经验 |
-| [Vercel AI SDK - Generative UI](https://ai-sdk.dev/docs/ai-sdk-rsc/streaming-react-components) | ⭐⭐⭐ |
+
+| 资料                                                                                                                          | 重要性                 |
+| --------------------------------------------------------------------------------------------------------------------------- | ------------------- |
+| [Anthropic - Prompt Engineering Overview](https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview) | ⭐⭐⭐⭐⭐               |
+| [OpenAI - Prompt Engineering Guide](https://platform.openai.com/docs/guides/prompt-engineering)                             | ⭐⭐⭐⭐                |
+| [Promptfoo Docs](https://www.promptfoo.dev/docs/intro/)                                                                     | ⭐⭐⭐⭐                |
+| [Hamel Husain - Eval blog 系列](https://hamel.dev/blog/posts/evals/)                                                          | ⭐⭐⭐⭐⭐ 业界最实用 eval 经验 |
+| [Vercel AI SDK - Generative UI](https://ai-sdk.dev/docs/ai-sdk-rsc/streaming-react-components)                              | ⭐⭐⭐                 |
+
 
 ### 博客草稿主题
 
@@ -301,15 +319,15 @@ mini-im 选 Promptfoo + Vitest snapshot 双轨：
 
 ## Phase 2 强制验收（5 项必须全绿才能进 Phase 3）
 
-- [ ] **功能 1**：@bot 触发流式回复，打字机体验流畅，多客户端同步显示
-- [ ] **功能 2**：bot 能回答 "上周/昨天我们讨论了什么" 并附带消息引用
-- [ ] **功能 3**：至少 3 个 tool 接入，前端 tool calling 过程可视
-- [ ] **质量**：Eval suite baseline 数字记录在 Notion，且数字 > 50%（不要求高，要求**有数字**）
-- [ ] **认知**：能用一段话讲清楚以下三件事
+- **功能 1**：@bot 触发流式回复，打字机体验流畅，多客户端同步显示
+- **功能 2**：bot 能回答 "上周/昨天我们讨论了什么" 并附带消息引用
+- **功能 3**：至少 3 个 tool 接入，前端 tool calling 过程可视
+- **质量**：Eval suite baseline 数字记录在 Notion，且数字 > 50%（不要求高，要求**有数字**）
+- **认知**：能用一段话讲清楚以下三件事
   1. 为什么 IM 流式不能直接用 SSE
   2. Hybrid search 和单纯语义检索的差别
   3. Eval 在 LLM 工程里为什么必须有
-- [ ] **沉淀**：完成 3-4 篇博客草稿（Notion）+ Phase 2 月度复盘
+- **沉淀**：完成 3-4 篇博客草稿（Notion）+ Phase 2 月度复盘
 
 ## 容易踩的坑
 
