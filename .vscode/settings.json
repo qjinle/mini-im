@@ -2,12 +2,27 @@
   "files.insertFinalNewline": true,
   "files.trimTrailingWhitespace": true,
 
+  // ───── Markdown：完全禁用所有自动格式化 ─────
+  // 禁用 Markdown All in One 扩展所有 auto-fix 行为
+  "markdown.extension.tableFormatter.enabled": false,
+  "markdown.extension.toc.updateOnSave": false,
+  "markdown.extension.orderedList.autoRenumber": false,
+  "markdown.extension.list.toggle.candidate-markers": [],
+  "markdown.extension.completion.enabled": true,
+  "markdown.extension.print.absoluteImgPath": false,
+  "markdown.extension.italic.indicator": "*",
+
+  // 禁用 markdown 文件的 format on save / paste / type
   "[markdown]": {
     "editor.formatOnSave": false,
     "editor.formatOnPaste": false,
-    "files.trimTrailingWhitespace": false
+    "editor.formatOnType": false,
+    "files.trimTrailingWhitespace": false,
+    "editor.defaultFormatter": null,
+    "editor.codeActionsOnSave": {}
   },
 
+  // ───── 其他语言：正常用 prettier ─────
   "[typescript]": {
     "editor.defaultFormatter": "esbenp.prettier-vscode",
     "editor.formatOnSave": true,
@@ -35,10 +50,6 @@
     "editor.defaultFormatter": "esbenp.prettier-vscode",
     "editor.formatOnSave": true
   },
-
-  "markdown.extension.list.indentationSize": "adaptive",
-  "markdown.extension.toc.updateOnSave": false,
-  "markdown.extension.tableFormatter.normalizeIndentation": false,
 
   "typescript.tsdk": "node_modules/typescript/lib",
   "typescript.enablePromptUseWorkspaceTsdk": true,
