@@ -12,11 +12,11 @@
 
 | 阶段      | 时长    | 形态                | 学到什么                                |
 | ------- | ----- | ----------------- | ----------------------------------- |
-| Phase 0 | 1 周   | 空仓库 + 学习节奏        | 工具链 + Notion + 学习方法论                |
+| Phase 0 | 3-5 天 | 空仓库 + 工具链          | Node/Docker/账号/Hello World          |
 | Phase 1 | 5-6 周 | 本地可跑的 mini IM toy | TS 后端工程化、WebSocket、IM 数据建模          |
 | Phase 2 | 5-6 周 | mini IM + AI bot  | LLM API、流式 UI、RAG、prompt 工程         |
 | Phase 3 | 7-8 周 | mini IM + Agent   | Agent loop、MCP、tool use、multi-agent |
-| Phase 4 | 4-5 周 | 上线的飞书 AI 助手       | 飞书开放平台、产品化、上线运维                     |
+| Phase 4 | 4 周   | 上线的飞书 AI 助手       | 飞书开放平台、产品化、上线运维                     |
 
 
 完整计划：[docs/roadmap.md](docs/roadmap.md)
@@ -29,7 +29,7 @@
 - Phase 3：Agent 系统进阶
 - Phase 4：产品化 + 上线
 
-每周更新 → [Notion 学习 Workspace](https://www.notion.so/34a4eb5a5e5481f185e2f7eac598193c)
+进度通过 git commit 反映，无单独周报机制。
 
 ## 技术栈
 
@@ -51,7 +51,7 @@ mini-im/
 │   ├── roadmap.md          # 完整 6 月学习计划
 │   ├── phases/             # 每阶段详细周计划
 │   ├── adr/                # 架构决策记录
-│   └── retros/             # 月度复盘归档
+│   └── retros/             # 阶段复盘（可选，每阶段结束写一份）
 ├── apps/                   # 应用代码（Phase 1 开始填）
 │   ├── server/             # Hono 后端
 │   └── web/                # React 前端

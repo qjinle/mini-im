@@ -98,13 +98,6 @@
 | [Vercel AI SDK examples](https://github.com/vercel/ai/tree/main/examples) | ⭐⭐⭐ 看代码组织风格  |
 
 
-### 博客草稿主题
-
-写到 Notion 学习笔记，不发布也行：
-
-- 《为什么我从 Express 切换到 Hono》
-- 《Better Auth vs NextAuth：一次实战对比》
-
 ---
 
 ## Week 3-4：IM 核心机制（约 50h）
@@ -192,11 +185,6 @@ type Message = {
 | ⚠️ **不要看微信/QQ 的设计案例**                                                        | 几亿 DAU 的复杂度，对学习只有副作用 |
 
 
-### 博客草稿主题
-
-- 《我用 WebSocket 实现一个 IM 学到的事》
-- 《Snowflake ID：为什么 IM 不该用数据库自增 ID》
-
 ---
 
 ## Week 5-6：前端 + 端到端 + 部署（约 50h）
@@ -280,7 +268,6 @@ type Message = {
   1. WebSocket 鉴权怎么做的（cookie / token / 握手时校验）
   2. 消息有序性怎么保证的（Snowflake + 客户端按 id 去重）
   3. Pub/Sub 解决了什么问题（为多实例消息广播）
-- **沉淀**：完成 2-3 篇博客草稿（Notion）+ Phase 1 月度复盘
 
 ## 容易踩的坑
 
@@ -294,6 +281,6 @@ type Message = {
 
 ## 完成后
 
-写一篇 Phase 1 复盘博客（Notion），然后开始细化 Phase 2 的详细周计划。
+可选：在 `docs/retros/phase-1.md` 写一份简短复盘（< 1 小时，几段话即可），帮助 Phase 2 校准。
 
-进入 Phase 2：AI 能力接入（待写）。
+进入 [Phase 2：AI 能力接入](./phase-2-ai.md)。

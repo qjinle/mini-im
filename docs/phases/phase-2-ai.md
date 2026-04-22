@@ -115,11 +115,6 @@ for await (const chunk of result.textStream) {
 | [Anthropic - Prompt caching](https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching) | ⭐⭐⭐ 省钱大杀器 |
 
 
-### 博客草稿主题
-
-- 《在 WebSocket 里塞 LLM 流式：和 HTTP SSE 的差别》
-- 《一次封装跑遍三家 LLM：抽象层应该薄到什么程度》
-
 ---
 
 ## Week 3-4：RAG 实战——群消息 RAG（约 50h）
@@ -208,7 +203,7 @@ mini-im 选"对话轮次"：连续消息间隔 < 5 分钟视为一轮，每轮�
 - @bot "上次讨论 X 的结论" → embed query + hybrid search + 总结
 - 前端 bot 回复时显示"引用了哪几条消息"（点击跳转到该消息）
 - 标注 30-50 条 RAG 测试用例 + 写跑批脚本算 Recall@5
-- 写 Notion 笔记：本项目最终用的 chunking / embedding / re-rank 方案 + 选型理由
+- 在 ADR 里记录最终选定的 chunking / embedding / re-rank 方案 + 选型理由
 
 ### 推荐资料
 
@@ -221,11 +216,6 @@ mini-im 选"对话轮次"：连续消息间隔 < 5 分钟视为一轮，每轮�
 | [Lilian Weng - Hallucinations](https://lilianweng.github.io/) 系列                                                      | ⭐⭐⭐            |
 | [OpenAI cookbook - Embedding wikipedia](https://cookbook.openai.com/examples/embedding_wikipedia_articles_for_search) | ⭐⭐⭐            |
 
-
-### 博客草稿主题
-
-- 《IM 场景的 RAG：为什么不能直接抄文档 RAG 的套路》
-- 《Hybrid Search 实战：30% 召回率到 75% 我做了什么》
 
 ---
 
@@ -296,7 +286,7 @@ mini-im 选 Promptfoo + Vitest snapshot 双轨：
 - Vitest eval suite：30 个 RAG 问题 + 期望关键词，跑批算通过率
 - Generative UI 实战：bot 回复支持 `card`、`todo`、`comparison_table` 三种特殊渲染
 - 简版 token dashboard：每天/每模型/每用户花费图表
-- 跑一次完整 baseline eval，记录数字到 Notion（"Phase 2 验收 baseline: prompt eval 18/30, RAG Recall@5 22/30"）
+- 跑一次完整 baseline eval，把数字写在 README 或 ADR 里（"Phase 2 验收 baseline: prompt eval 18/30, RAG Recall@5 22/30"）
 
 ### 推荐资料
 
@@ -310,11 +300,6 @@ mini-im 选 Promptfoo + Vitest snapshot 双轨：
 | [Vercel AI SDK - Generative UI](https://ai-sdk.dev/docs/ai-sdk-rsc/streaming-react-components)                              | ⭐⭐⭐                 |
 
 
-### 博客草稿主题
-
-- 《Eval 是 prompt 工程的 IDE：没有 eval 就是在黑盒调参》
-- 《把 prompt 当代码管：版本、测试、code review》
-
 ---
 
 ## Phase 2 强制验收（5 项必须全绿才能进 Phase 3）
@@ -322,12 +307,11 @@ mini-im 选 Promptfoo + Vitest snapshot 双轨：
 - **功能 1**：@bot 触发流式回复，打字机体验流畅，多客户端同步显示
 - **功能 2**：bot 能回答 "上周/昨天我们讨论了什么" 并附带消息引用
 - **功能 3**：至少 3 个 tool 接入，前端 tool calling 过程可视
-- **质量**：Eval suite baseline 数字记录在 Notion，且数字 > 50%（不要求高，要求**有数字**）
+- **质量**：Eval suite baseline 数字写在 README 或 ADR 里，且数字 > 50%（不要求高，要求**有数字**）
 - **认知**：能用一段话讲清楚以下三件事
   1. 为什么 IM 流式不能直接用 SSE
   2. Hybrid search 和单纯语义检索的差别
   3. Eval 在 LLM 工程里为什么必须有
-- **沉淀**：完成 3-4 篇博客草稿（Notion）+ Phase 2 月度复盘
 
 ## 容易踩的坑
 
@@ -342,6 +326,6 @@ mini-im 选 Promptfoo + Vitest snapshot 双轨：
 
 ## 完成后
 
-写一篇 Phase 2 复盘博客（Notion），开始细化 Phase 3 的执行细节（如果还需要细化）。
+可选：在 `docs/retros/phase-2.md` 写一份简短复盘（< 1 小时）。
 
 进入 [Phase 3：Agent 系统进阶](./phase-3-agent.md)。

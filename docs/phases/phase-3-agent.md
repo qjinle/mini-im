@@ -39,7 +39,7 @@ Phase 3 要的 Agent 是另一个物种：
 
 ### 必读（这周读，比写代码还重要）
 
-按顺序读完，每篇做 Notion 笔记：
+按顺序读完：
 
 | # | 资料 | 时长 |
 |---|------|------|
@@ -107,11 +107,6 @@ while not done:
 - [ ] Web 端 trace viewer：选一个 task ID 能看到完整执行树（很简单的树形 UI）
 - [ ] 实战任务 1：bot 能完成"搜集本群关于 'X' 的所有讨论 → 总结 → 发到当前群"
 - [ ] 实战任务 2：bot 能完成"对比这两个群的活跃度（消息数 / 用户数 / 高频词）→ 给 markdown 报告"
-
-### 博客草稿主题
-
-- 《手搓一个 Agent：50 行代码 + 一些重要的"为什么"》
-- 《Reflection 让 Agent 质量翻倍但成本翻倍：怎么权衡》
 
 ---
 
@@ -196,11 +191,6 @@ server.tool(
 | [TS SDK GitHub](https://github.com/modelcontextprotocol/typescript-sdk) | ⭐⭐⭐⭐⭐ |
 | [Anthropic - MCP 介绍博客](https://www.anthropic.com/news/model-context-protocol) | ⭐⭐⭐⭐ |
 | [Awesome MCP Servers](https://github.com/punkpeye/awesome-mcp-servers) | ⭐⭐⭐ 学别人怎么写 |
-
-### 博客草稿主题
-
-- 《MCP 是 LLM 时代的 REST API：写一个 MCP server 我学到了什么》
-- 《为什么 write 类 tool 必须 human-in-the-loop》
 
 ---
 
@@ -290,11 +280,6 @@ queue.add('weekly-report', data, { repeat: { pattern: '0 9 * * MON' } })
 | [BullMQ - Patterns](https://docs.bullmq.io/patterns/manually-fetching-jobs) | ⭐⭐⭐⭐ |
 | [Anthropic Claude Code 怎么做长任务](https://www.anthropic.com/engineering/swe-bench-sonnet) | ⭐⭐⭐ 借鉴思路 |
 
-### 博客草稿主题
-
-- 《长任务 Agent 的 5 个工程难题》
-- 《用 BullMQ 给你的 Agent 装上"持久心跳"》
-
 ---
 
 ## Week 7-8：Multi-agent orchestration + 框架对比（约 50h）
@@ -366,7 +351,7 @@ mini-im 选 Mastra 重写一遍 + 部分场景用手搓比较。
   - **Reviser agent**：根据 critic 意见改进
   - 输出最终 markdown 周报到 IM
 - [ ] 用 Mastra 重构上面的 pipeline
-- [ ] 对比报告（写到 Notion）：代码量、可读性、debug 体验、性能、成本
+- [ ] 写一篇 ADR 对比手搓 vs Mastra：代码量、可读性、debug 体验、性能、成本
 - [ ] 各 agent 状态可视化：一个简单 web 页面，能看到每个 agent 当前在哪一步、用了多少 token
 - [ ] 至少一个跑通的"Debate pattern"案例：让两个 agent 持有不同立场对某个群讨论的话题做总结，由 judge agent 整合
 - [ ] 探索可选：[OpenAI Agents SDK](https://openai.github.io/openai-agents-js/) 试用并对比
@@ -380,11 +365,6 @@ mini-im 选 Mastra 重写一遍 + 部分场景用手搓比较。
 | [Mastra Docs](https://mastra.ai/docs) | ⭐⭐⭐⭐ |
 | [LangGraph (JS) Docs](https://langchain-ai.github.io/langgraphjs/) | ⭐⭐⭐ 选学 |
 | [Lilian Weng - Agent post 复读](https://lilianweng.github.io/posts/2023-06-23-agent/) | ⭐⭐⭐ |
-
-### 博客草稿主题
-
-- 《手搓 vs Mastra：构建 Multi-Agent 系统的几种姿势》
-- 《Multi-Agent 不是银弹：什么时候该用、什么时候别用》
 
 ---
 
@@ -400,7 +380,6 @@ mini-im 选 Mastra 重写一遍 + 部分场景用手搓比较。
   2. MCP 解决了什么问题
   3. 长任务 Agent 比短任务难在哪
   4. Multi-agent 适合 / 不适合什么场景
-- [ ] **沉淀**：完成 4-5 篇博客草稿（Notion）+ Phase 3 月度复盘 ×2
 
 ## 容易踩的坑
 
@@ -416,6 +395,6 @@ mini-im 选 Mastra 重写一遍 + 部分场景用手搓比较。
 
 ## 完成后
 
-写两篇深度博客（Phase 3 比 1/2 学到的东西多得多，值得多写），然后开始 Phase 4。
+可选：在 `docs/retros/phase-3.md` 写一份简短复盘（< 1 小时）。Phase 3 是技术含金量最高的阶段，建议至少在 ADR 里多沉淀几个决策。
 
 进入 [Phase 4：产品化 + 上线](./phase-4-launch.md)。
