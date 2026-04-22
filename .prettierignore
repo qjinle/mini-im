@@ -1,0 +1,9 @@
+node_modules
+dist
+build
+.next
+.turbo
+.output
+coverage
+pnpm-lock.yaml
+*.min.*
